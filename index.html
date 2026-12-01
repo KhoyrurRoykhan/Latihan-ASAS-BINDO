@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahabat Bahasa Indonesia Kelas 3</title>
+<style>
+:root{--biru:#0f766e;--hijau:#15803d;--merah:#dc2626;--kuning:#fbbf24;--ungu:#7c3aed;--teks:#042f2e;--latar:#effcf9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--latar);color:var(--teks);font-size:18px;line-height:1.5}
+header{background:linear-gradient(120deg,#0f766e,#1d4ed8);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(20px,4.5vw,32px)}
+header p{margin:2px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px;box-shadow:0 2px 8px #0002}
+nav button{white-space:nowrap;flex:1 0 auto}
+main{max-width:900px;margin:auto;padding:16px}
+button{font:inherit;font-weight:bold;border:2px solid #99f6e4;background:#fff;color:var(--teks);border-radius:12px;padding:9px 15px;cursor:pointer;min-height:46px}
+button:hover:not(:disabled){border-color:var(--biru)}
+button:disabled{cursor:default;opacity:.6}
+button.utama,button.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+input{font:inherit;border:2px solid #5eead4;border-radius:10px;padding:8px 10px;max-width:100%}
+input[type=number]{width:105px;text-align:center}
+input[type=range]{width:100%;padding:0}
+.kartu{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #1e3a8a1a}
+h2,h3{margin:0 0 8px;line-height:1.25}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.tengah{justify-content:center;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu{text-align:left;padding:16px}
+.menu span{display:block;font-size:34px}
+.menu small{display:block;font-weight:normal}
+.besar{font-size:clamp(26px,7vw,40px);font-weight:bold;text-align:center;margin:8px 0}
+.info{background:#fef9c3;border-left:6px solid var(--kuning);border-radius:10px;padding:10px 14px;margin:10px 0}
+.umpan{min-height:28px;font-weight:bold;margin:8px 0}
+.benar-t{color:var(--hijau)}.salah-t{color:var(--merah)}
+.blok-wadah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kolom{border:2px dashed #5eead4;border-radius:12px;padding:8px}
+.isi{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:96px;margin:8px 0}
+.ratus{width:40px;height:40px;background:repeating-linear-gradient(#0000 0 3px,#fff8 3px 4px),repeating-linear-gradient(90deg,#2563eb 0 3px,#bfdbfe 3px 4px)}
+.puluh{width:6px;height:40px;background:repeating-linear-gradient(#16a34a 0 3px,#bbf7d0 3px 4px)}
+.satu{width:11px;height:11px;background:var(--kuning);border-radius:2px}
+.pm button{min-width:46px}
+table.susun{margin:10px auto;border-collapse:collapse;font-size:30px;font-weight:bold;text-align:center}
+table.susun td,table.susun th{min-width:62px;padding:2px 8px}
+table.susun th{font-size:14px}
+table.susun tr.garis td{border-top:4px solid var(--teks)}
+.kecil{font-size:17px;color:var(--ungu)}
+.array{display:flex;flex-direction:column;gap:6px;align-items:center;margin:12px 0;overflow-x:auto}
+.array div{display:flex;gap:6px}
+.titik{width:22px;height:22px;border-radius:50%;background:var(--ungu);flex:none}
+.piring{border:3px solid #f59e0b;background:#fffbeb;border-radius:16px;padding:8px;min-width:100px;min-height:90px;text-align:center;font-size:22px;max-width:190px}
+.opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.opsi button{text-align:left}
+.opsi button.pilih{background:#ccfbf1;border-color:var(--biru)}
+.opsi button.ok{background:#dcfce7;border-color:var(--hijau);opacity:1}
+.opsi button.no{background:#fee2e2;border-color:var(--merah);opacity:1}
+.nomor{display:flex;flex-wrap:wrap;gap:6px}
+.nomor button{min-width:46px;padding:6px}
+.nomor button.isi-j{background:#ccfbf1}
+.nomor button.sekarang{background:var(--biru);color:#fff}
+.progres{height:12px;background:#ccfbf1;border-radius:9px;overflow:hidden}
+.progres div{height:100%;background:var(--hijau);transition:width .3s}
+.skor{font-size:72px;font-weight:bold;text-align:center;color:var(--biru);line-height:1.1}
+.tabel-wadah{overflow-x:auto}
+table.hasil{width:100%;border-collapse:collapse;font-size:16px}
+table.hasil td,table.hasil th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+@media print{nav,header p,.tanpa-cetak{display:none!important}body{background:#fff;font-size:13px}.kartu{box-shadow:none}header{color:#000;background:none}}
+svg.gbr,canvas{display:block;width:100%;max-width:520px;margin:10px auto;background:#fff;border:2px solid #5eead4;border-radius:14px}
+canvas{touch-action:none;cursor:crosshair}
+.warna{width:90px;height:90px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #94a3b8;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pilw{min-width:100px}.bulat{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.contoh{height:70px;border-radius:10px;border:1px solid #94a3b8;margin-bottom:6px}
+input[type=text]{width:260px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Sahabat Bahasa Indonesia Kelas 3</h1>
+  <p>SDS Harapan Sejahtera • Persiapan ASAS 1 • Tahun Ajaran 2026/2027</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const acak = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const kocok = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=acak(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const aman = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Suara ---------- */
+let suara = true, audio;
+function bunyi(benar){
+  if(!suara) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    (benar?[523,659,784]:[220,180]).forEach((f,i)=>{
+      const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.12;
+      o.frequency.value=f; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.16);
+    });
+  }catch(e){}
+}
+function umpan(el, benar, teks){
+  el.className='umpan '+(benar?'benar-t':'salah-t');
+  el.textContent=(benar?'✅ ':'❌ ')+teks; bunyi(benar);
+}
+/* ---------- Navigasi ---------- */
+const HALAMAN=[['beranda','🏠 Beranda'],['pengumuman','📢 Pengumuman'],['santun','🤝 Santun'],['tanya','❓ Kata Tanya'],['prosedur','📋 Teks Prosedur'],['diftong','🔤 Diftong'],['cerita','📖 Cerita'],['game','🎮 Game'],['soal','📝 Soal ASAS']];
+function buka(id){
+ if(window.speechSynthesis) speechSynthesis.cancel();
+ $('#nav').innerHTML=HALAMAN.map(([k,t])=>`<button class="${k===id?'aktif':''}" onclick="buka('${k}')">${t}</button>`).join('');
+ RENDER[id](); window.scrollTo(0,0);
+}
+function beranda(){
+ const m=[['pengumuman','📢','Menyimak Pengumuman','Tempat, isi, dan tujuan'],['santun','🤝','Sikap dan Kata Santun','Maaf, tolong, permisi, terima kasih'],['tanya','❓','Kata Tanya','Apa, siapa, di mana, mengapa'],['prosedur','📋','Teks Prosedur','Alat, bahan, dan urutan langkah'],['diftong','🔤','Diftong','ai, au, ei, oi'],['cerita','📖','Memahami Cerita','Membaca dan menjawab'],['game','🎮','Game Kumpul Bintang','10 tantangan acak'],['soal','📝','Soal ASAS 1','20 pilihan ganda dan 5 isian']];
+ app.innerHTML=`<div class="kartu"><h2>Halo, Sahabat Bahasa! 👋</h2><p>Pelajari materinya, berlatih, mainkan game, lalu kerjakan soal.</p><button onclick="suara=!suara;this.textContent=suara?'🔊 Suara nyala':'🔇 Suara mati'">${suara?'🔊 Suara nyala':'🔇 Suara mati'}</button></div>
+ <div class="grid">${m.map(x=>`<button class="menu" onclick="buka('${x[0]}')"><span>${x[1]}</span>${x[2]}<small>${x[3]}</small></button>`).join('')}</div>`;
+}
+/* Kuis kecil pilihan: [pertanyaan, pilihan, jawaban benar] */
+let MINI={};
+function mini(id,daftar){ MINI[id]=daftar; return daftar.map((q,i)=>`<div class="kolom" style="margin-bottom:10px"><b>${q[0]}</b><div class="baris">${kocok(q[1]).map(o=>`<button onclick="cekMini('${id}',${i},this)">${o}</button>`).join('')}</div><div class="umpan" id="${id}${i}"></div></div>`).join(''); }
+function cekMini(id,i,b){const ok=b.textContent===MINI[id][i][2];umpan($('#'+id+i),ok,ok?'Benar!':'Belum tepat, coba lagi.');}
+
+/* ---------- Pengumuman ---------- */
+const UMUM=[
+ ['Para pengunjung, perpustakaan akan ditutup sepuluh menit lagi.',[['Di mana pengumuman ini terdengar?',['Perpustakaan','Pasar','Sawah'],'Perpustakaan'],['Apa yang diumumkan?',['Perpustakaan akan ditutup','Lomba membaca','Kerja bakti'],'Perpustakaan akan ditutup']]],
+ ['Diberitahukan kepada seluruh siswa kelas 2 agar membawa botol minum besok.',[['Untuk siapa pengumuman ini?',['Siswa kelas 2','Siswa kelas 5','Para guru'],'Siswa kelas 2'],['Apa yang harus dibawa?',['Botol minum','Payung','Bola'],'Botol minum']]],
+ ['Anak-anak, hari Sabtu akan diadakan lomba mewarnai di aula.',[['Kegiatan apa yang diumumkan?',['Lomba mewarnai','Senam pagi','Libur sekolah'],'Lomba mewarnai'],['Di mana lombanya?',['Aula','Lapangan','Kantin'],'Aula']]]];
+let noU=0;
+function pengumuman(){
+ app.innerHTML=`<div class="kartu"><h2>👂 Cara Menyimak Pengumuman</h2><p><b>Pengumuman</b> adalah pemberitahuan untuk orang banyak. Saat menyimak, <b>duduk tenang dan perhatikan</b>.</p>
+ <div class="info">Cari: <b>Untuk siapa?</b> • <b>Tentang apa?</b> • <b>Kapan dan di mana?</b></div></div><div class="kartu" id="latU"></div>`;
+ gambarU();
+}
+function gambarU(){
+ const u_=UMUM[noU];
+ $('#latU').innerHTML=`<h2>📢 Latihan Menyimak ${noU+1}</h2><div class="baris"><button class="utama" onclick="bacakan()">🔊 Dengarkan</button><button onclick="$('#teksU').hidden=!$('#teksU').hidden">👀 Lihat / tutup teks</button></div>
+ <p id="infoSuara"></p><div class="info" id="teksU" hidden>“${u_[0]}”</div>${mini('um',u_[1])}<button onclick="noU=(noU+1)%UMUM.length;if(window.speechSynthesis)speechSynthesis.cancel();gambarU()">Pengumuman berikutnya ▶</button>`;
+}
+function bacakan(){
+ if(!window.speechSynthesis){$('#infoSuara').textContent='Perangkat ini tidak mendukung suara bacaan. Guru dapat membacakan teksnya.';return;}
+ speechSynthesis.cancel(); const s=new SpeechSynthesisUtterance(UMUM[noU][0]); s.lang='id-ID'; s.rate=0.85; speechSynthesis.speak(s);
+ $('#infoSuara').textContent='Jika tidak terdengar, tekan “Lihat teks” dan minta guru membacakannya.';
+}
+
+/* ---------- Santun ---------- */
+function santun(){
+ const k=[['🙏 Maaf','Diucapkan saat berbuat salah.'],['🤲 Tolong','Diucapkan saat meminta bantuan.'],['🚶 Permisi','Diucapkan saat meminta izin, misalnya hendak lewat.'],['😊 Terima kasih','Diucapkan setelah menerima bantuan atau pemberian.']];
+ app.innerHTML=`<div class="kartu"><h2>✨ Empat Kata Santun</h2><p>Tekan kartunya.</p><div class="grid">${k.map(x=>`<button onclick="this.innerHTML='${x[0]}<br><small>${x[1]}</small>'">${x[0]}</button>`).join('')}</div></div>
+ <div class="kartu"><h2>🧑‍🏫 Berbicara di Depan Kelas</h2><div class="info">Berdiri tegak • Tersenyum • Menghadap teman • Suara jelas dan tidak berteriak</div></div>
+ <div class="kartu"><h2>🎭 Kata Apa yang Tepat?</h2>${mini('sn',[['Kamu menyenggol teman sampai bukunya jatuh.',['Maaf','Permisi','Terima kasih'],'Maaf'],['Kamu hendak lewat di depan orang yang sedang duduk.',['Permisi','Maaf','Terima kasih'],'Permisi'],['Temanmu meminjamkan penghapus.',['Terima kasih','Tolong','Permisi'],'Terima kasih'],['Kamu ingin dibantu mengangkat kursi.',['Tolong','Maaf','Terima kasih'],'Tolong']])}</div>`;
+}
+
+/* ---------- Kata Tanya ---------- */
+function tanya(){
+ const k=[['Apa','benda atau hal'],['Siapa','orang'],['Di mana','tempat'],['Kapan','waktu'],['Mengapa','alasan'],['Bagaimana','cara atau keadaan']];
+ app.innerHTML=`<div class="kartu"><h2>❓ Kenali Kata Tanya</h2><p>Tekan untuk mengetahui kegunaannya.</p><div class="grid">${k.map(x=>`<button onclick="this.innerHTML='<b>${x[0]}</b> menanyakan <b>${x[1]}</b>'">${x[0]}?</button>`).join('')}</div></div>
+ <div class="kartu"><h2>🕵️ Lengkapi Pertanyaan</h2>${mini('kt',[['.... yang mengantar surat itu? Pak Joko.',['Siapa','Kapan','Di mana'],'Siapa'],['.... kamu menyimpan sepatu? Di rak.',['Di mana','Siapa','Mengapa'],'Di mana'],['.... Rina membawa payung? Karena hari hujan.',['Mengapa','Apa','Siapa'],'Mengapa'],['.... kita berolahraga? Hari Jumat.',['Kapan','Di mana','Apa'],'Kapan'],['.... isi tasmu? Buku gambar.',['Apa','Siapa','Kapan'],'Apa']])}</div>`;
+}
+
+/* ---------- Teks Prosedur ---------- */
+const RESEP={'🥤 Membuat Es Jeruk':['Pertama, siapkan jeruk, gula, air, es, dan gelas.','Kemudian, peras jeruk ke dalam gelas.','Setelah itu, masukkan gula dan air, lalu aduk.','Terakhir, tambahkan es batu.'],
+ '🧼 Mencuci Tangan':['Pertama, basahi tangan dengan air.','Kemudian, gosok tangan dengan sabun.','Setelah itu, bilas sampai bersih.','Terakhir, keringkan tangan.'],
+ '🌱 Menanam Biji':['Pertama, siapkan pot, tanah, dan biji.','Kemudian, isi pot dengan tanah.','Setelah itu, tanam biji di dalam tanah.','Terakhir, siram dengan sedikit air.']};
+let rs;
+function prosedur(){
+ app.innerHTML=`<div class="kartu"><h2>📋 Apa itu Teks Prosedur?</h2><p><b>Teks prosedur</b> berisi cara membuat atau melakukan sesuatu secara <b>berurutan</b>.</p>
+ <div class="grid"><div class="info"><b>1. Judul / tujuan</b><br>Apa yang akan dibuat</div><div class="info"><b>2. Alat dan bahan</b><br>Apa yang disiapkan</div><div class="info"><b>3. Langkah-langkah</b><br>Urutan cara membuatnya</div></div>
+ <p>Kata urutan: <b>pertama → kemudian → setelah itu → terakhir</b></p></div>
+ <div class="kartu"><h2>🧩 Susun Langkahnya</h2><div class="baris">${Object.keys(RESEP).map(k=>`<button onclick="mulaiResep('${k}')">${k}</button>`).join('')}</div><p>Tekan langkah secara berurutan. Perhatikan kata urutannya!</p><div id="rs"></div></div>`;
+ mulaiResep(Object.keys(RESEP)[0]);
+}
+function mulaiResep(k){rs={k,n:0,acak:kocok([0,1,2,3])};if(rs.acak.join('')==='0123')rs.acak.reverse();gambarResep();}
+function gambarResep(){
+ const l=RESEP[rs.k];
+ $('#rs').innerHTML=`<h3>${rs.k}</h3><ol>${l.slice(0,rs.n).map(t=>`<li>${t}</li>`).join('')}</ol><div class="opsi">${rs.acak.filter(i=>i>=rs.n).map(i=>`<button onclick="pilihResep(${i})">${l[i]}</button>`).join('')}</div><div class="umpan" id="uRs"></div><button onclick="mulaiResep(rs.k)">Acak ulang</button>`;
+}
+function pilihResep(i){if(i!==rs.n)return umpan($('#uRs'),false,'Bukan langkah itu. Cek kata urutannya.');rs.n++;gambarResep();umpan($('#uRs'),true,rs.n===4?'Semua langkah sudah berurutan! 🎉':'Tepat!');}
+
+/* ---------- Diftong ---------- */
+const DIF={ai:['pan-tai','pan-dai','su-ngai'],au:['pu-lau','ker-bau','hi-jau'],ei:['sur-vei'],oi:['am-boi','se-poi']};
+function diftong(){
+ app.innerHTML=`<div class="kartu"><h2>🔤 Apa itu Diftong?</h2><p><b>Diftong</b> adalah gabungan dua huruf vokal yang diucapkan <b>dalam satu suku kata</b>: <b>ai, au, ei, oi</b>.</p>
+ <div class="grid">${Object.entries(DIF).map(([d,k])=>`<div class="info"><b style="font-size:28px">${d}</b><br>${k.map(w=>w.replace(d,`<b style="color:var(--biru)">${d}</b>`)).join('<br>')}</div>`).join('')}</div></div>
+ <div class="kartu"><h2>⚠️ Hati-Hati!</h2><p>Tidak semua huruf vokal yang berdampingan adalah diftong. Pada <b>ma-in</b> dan <b>na-ik</b>, huruf a dan i dibaca <b>terpisah</b>, jadi bukan diftong.</p></div>
+ <div class="kartu"><h2>🧩 Lengkapi Katanya</h2>${mini('df',[['pant....',['ai','au','oi'],'ai'],['kerb....',['au','ai','ei'],'au'],['surv....',['ei','oi','au'],'ei'],['amb.... (kata seru tanda kagum)',['oi','ai','au'],'oi'],['harim....',['au','ai','oi'],'au']])}</div>`;
+}
+
+/* ---------- Cerita ---------- */
+function cerita(){
+ app.innerHTML=`<div class="kartu"><h2>📖 Cara Memahami Cerita</h2><div class="info">Baca sampai selesai • <b>Siapa</b> tokohnya? • <b>Apa</b> yang dilakukan? • <b>Di mana</b>? • <b>Mengapa</b>? (cari alasannya, sering diawali kata <b>karena</b>)</div></div>
+ <div class="kartu"><h2>🐟 Memberi Makan Ikan</h2><p style="font-size:21px">Beni memberi makan ikan di kolam belakang rumah. Ia gembira karena ikan-ikannya makan dengan lahap.</p>
+ ${mini('cr',[['Siapa yang memberi makan ikan?',['Beni','Sari','Tono'],'Beni'],['Di mana Beni memberi makan ikan?',['Di kolam belakang rumah','Di sungai','Di pasar'],'Di kolam belakang rumah'],['Mengapa Beni gembira?',['Karena ikannya makan dengan lahap','Karena mendapat sepeda','Karena sekolah libur'],'Karena ikannya makan dengan lahap']])}</div>`;
+}
+
+/* ---------- Game ---------- */
+let g;
+const BANK=[
+['“Penumpang diharap segera naik ke bus.” Terdengar di ...','Terminal',['Perpustakaan','Sawah']],['Saat menyimak pengumuman, sebaiknya kita ...','Memperhatikan',['Mengobrol','Berlari']],
+['Kata santun saat berbuat salah adalah ...','Maaf',['Tolong','Permisi']],['Setelah diberi hadiah, kita mengucapkan ...','Terima kasih',['Permisi','Tolong']],
+['Kata tanya untuk menanyakan waktu adalah ...','Kapan',['Siapa','Di mana']],['Kata tanya untuk menanyakan alasan adalah ...','Mengapa',['Apa','Siapa']],
+['Untuk menanyakan nama wali kelas temanmu, kata tanyanya adalah ...','Siapa',['Kapan','Mengapa']],['Teks berisi cara membuat sesuatu disebut teks ...','Prosedur',['Puisi','Dongeng']],
+['Kata urutan untuk langkah paling awal adalah ...','Pertama',['Terakhir','Setelah itu']],['Kata urutan untuk langkah paling akhir adalah ...','Terakhir',['Pertama','Mula-mula']],
+['Kata yang mengandung diftong ai adalah ...','Pandai',['Nasi','Batu']],['Kata yang mengandung diftong au adalah ...','Hijau',['Sapu','Buku']],
+['Penulisan yang tepat adalah ...','Kerbau',['Kerbaw','Kerbao']],['Penulisan yang tepat adalah ...','Sungai',['Sungay','Sungae']],
+['Sikap yang santun saat bercerita di depan kelas adalah ...','Menghadap teman',['Membelakangi teman','Duduk di meja']]];
+function game(){app.innerHTML=`<div class="kartu tengah"><h2>🎮 Game Kumpul Bintang</h2><p>Jawab 10 tantangan. Jawaban benar mendapat ⭐.</p><button class="utama" onclick="g={s:kocok(BANK).slice(0,10).map(q=>({t:q[0],k:q[1],o:kocok([q[1],...q[2]])})),i:0,b:0,p:null};gambarGame()">Mulai Main ▶</button></div>`;}
+function gambarGame(){
+ if(g.i>=10){app.innerHTML=`<div class="kartu tengah"><h2>${g.b>=8?'🏆 Luar biasa!':g.b>=5?'👏 Bagus!':'💪 Ayo berlatih lagi!'}</h2><div class="skor">${g.b}/10</div><p style="font-size:30px">${'⭐'.repeat(g.b)}</p><button class="utama" onclick="buka('game')">Main lagi</button></div>`;return;}
+ const q=g.s[g.i];
+ app.innerHTML=`<div class="kartu tengah"><p>Tantangan ${g.i+1} dari 10 • ⭐ ${g.b}</p><div class="progres"><div style="width:${g.i*10}%"></div></div><h2 style="margin-top:16px">${q.t}</h2>
+ <div class="opsi">${q.o.map((o,n)=>`<button class="${g.p===null?'':o===q.k?'ok':g.p===n?'no':''}" ${g.p===null?'':'disabled'} onclick="jawabGame(${n})">${o}</button>`).join('')}</div><div class="umpan" id="ug"></div>
+ ${g.p===null?'':'<button class="utama" onclick="g.i++;g.p=null;gambarGame()">Lanjut ▶</button>'}</div>`;
+}
+function jawabGame(n){const q=g.s[g.i],ok=q.o[n]===q.k;if(ok)g.b++;g.p=n;gambarGame();umpan($('#ug'),ok,ok?'Benar! Kamu dapat ⭐':`Jawaban yang benar: ${q.k}`);}
+
+
+/* ---------- Soal ASAS ---------- */
+const CERITA='<div class="info">Dayu menonton Reog di lapangan desa. Ia senang karena Dadak Merak tampak megah.</div>';
+const PG=[
+['“Perhatian! Kereta api akan segera berangkat.” Pengumuman itu terdengar di ....',['pasar','stasiun','sekolah','kebun'],1,'Kereta api berangkat dari stasiun.'],
+['“Anak-anak, besok kita akan kerja bakti di sekolah.” Hal yang diumumkan adalah ....',['libur sekolah','lomba menggambar','kerja bakti','belajar di rumah'],2,'Isi pengumuman: besok kerja bakti.'],
+['“Diberitahukan kepada seluruh siswa kelas 3 agar memakai baju olahraga.” Pengumuman itu ditujukan untuk ....',['siswa kelas 3','siswa kelas 6','bapak guru','orang tua'],0,'Disebutkan "kepada seluruh siswa kelas 3".'],
+['Sikap yang baik saat menyimak pengumuman adalah ....',['mengobrol dengan teman','berlari di kelas','bermain pensil','duduk tenang dan memperhatikan'],3,'Menyimak perlu tenang dan penuh perhatian.'],
+['Cara membuat roti isi:<br>(1) Oleskan selai. (2) Siapkan roti. (3) Sajikan. (4) Tutup dengan roti.<br>Urutan yang benar adalah ....',['1 - 2 - 3 - 4','2 - 1 - 4 - 3','3 - 4 - 1 - 2','4 - 3 - 2 - 1'],1,'Siapkan roti, oleskan selai, tutup, lalu sajikan.'],
+['Sikap yang santun saat berbicara di depan kelas adalah ....',['berdiri tegak dan tersenyum','duduk di atas meja','berteriak dengan keras','membelakangi teman'],0,'Berdiri tegak dan tersenyum menunjukkan sikap santun.'],
+['Kamu ingin meminta bantuan teman. Kata santun yang tepat adalah ....',['maaf','permisi','tolong','terima kasih'],2,'"Tolong" dipakai untuk meminta bantuan.'],
+['Kata tanya di mana digunakan untuk menanyakan ....',['orang','alasan','benda','tempat'],3,'"Di mana" menanyakan tempat.'],
+['.... Budi menangis? Karena ia terjatuh. Kata tanya yang tepat adalah ....',['Siapa','Mengapa','Di mana','Apa'],1,'Jawaban "karena ..." berarti menanyakan alasan.'],
+['Bacalah!<br>Lani membeli buku di toko.<br>Apa yang dibeli Lani?',['Buku','Toko','Lani','Pensil'],0,'Lani membeli buku.'],
+['Teks yang berisi cara membuat sesuatu secara berurutan disebut teks ....',['cerita','puisi','prosedur','pengumuman'],2,'Itu pengertian teks prosedur.'],
+['Judul sebuah teks adalah “Cara Membuat Teh Manis”. Tujuan teks tersebut adalah ....',['mencuci gelas','membeli gula','menanam teh','membuat teh manis'],3,'Judulnya menunjukkan tujuan: membuat teh manis.'],
+['Alat dan bahan untuk membuat teh manis adalah ....',['buku, pensil, penghapus','gelas, teh, gula, air panas','sapu, ember, kain pel','piring, nasi, telur'],1,'Teh manis memerlukan gelas, teh, gula, dan air panas.'],
+['Urutan yang benar saat menggosok gigi:<br>(1) Berkumur. (2) Ambil sikat gigi. (3) Gosok gigi. (4) Beri pasta gigi.<br>Urutannya adalah ....',['1 - 2 - 3 - 4','3 - 1 - 4 - 2','2 - 4 - 3 - 1','4 - 3 - 2 - 1'],2,'Ambil sikat, beri pasta, gosok, lalu berkumur.'],
+['.... , siapkan gelas. Setelah itu, masukkan teh dan gula. Kata urutan yang tepat adalah ....',['Pertama','Terakhir','Kemudian','Lalu'],0,'Langkah paling awal memakai kata "Pertama".'],
+['Kata yang mengandung diftong ai terdapat pada kalimat ....',['Ibu memasak nasi.','Adik minum susu.','Ayah membaca koran.','Kami bermain di pantai.'],3,'Diftong ai ada pada kata "pantai".'],
+['Kata yang mengandung diftong au terdapat pada kalimat ....',['Dina makan roti.','Kerbau itu sangat besar.','Rudi naik sepeda.','Sinta menyapu lantai.'],1,'Diftong au ada pada kata "kerbau".'],
+['Penulisan kata berdiftong yang tepat adalah ....',['pulaw','pulao','pulau','pulo'],2,'Penulisan yang benar: pulau.'],
+[CERITA+'Siapa yang menonton Reog?',['Dayu','Lani','Budi','Sinta'],0,'Dayu yang menonton Reog.'],
+[CERITA+'Di mana Dayu menonton Reog?',['di pasar','di sekolah','di rumah','di lapangan desa'],3,'Dayu menonton di lapangan desa.']
+];
+// [pertanyaan, jawaban diterima (teks atau pola), pembahasan]
+const ISIAN=[
+['Tempat kapal berlabuh dan menaikkan penumpang disebut ....',/^(pelabuhan|dermaga)$/,'Jawaban: pelabuhan.'],
+['Kata tanya untuk menanyakan orang adalah ....',/^siapa$/,'Jawaban: siapa.'],
+['Bagian teks prosedur yang berisi urutan cara membuat sesuatu disebut ....',/^(langkah( langkah)?( ?(pembuatan|kerja|membuat|cara membuat))?|cara (pembuatan|membuat)|tahapan)$/,'Jawaban: langkah-langkah.'],
+['Lengkapilah dengan diftong <b>oi</b> atau <b>ei</b>!<br>Angin di sawah bertiup sep.... - sep....',/^(oi|oi oi|sepoi|sepoi sepoi)$/,'Jawaban: oi (sepoi-sepoi).'],
+[CERITA+'Mengapa Dayu senang?<br>Karena ....',/^(?!.*\b(tidak|bukan|kurang)\b).*(dadak merak.*megah|megah.*dadak merak)/,'Jawaban: (karena) Dadak Merak tampak megah.']
+];
+const BAB=[['Menyimak Pengumuman dan Nama Tempat',[0,1,2,3,20],'pengumuman'],['Sikap dan Kata Santun',[5,6],'santun'],['Kata Tanya',[7,8,9,21],'tanya'],['Teks Prosedur',[4,10,11,12,13,14,22],'prosedur'],['Diftong',[15,16,17,23],'diftong'],['Memahami Cerita',[18,19,24],'cerita']];
+const TOTAL=PG.length+ISIAN.length;
+let u=null; // sesi soal tetap tersimpan saat pindah menu
+
+function soal(){
+  if(u) return u.selesai?hasil():gambarSoal();
+  app.innerHTML=`<div class="kartu"><h2>📝 Soal ASAS 1 Bahasa Indonesia Kelas 3</h2>
+  <p>20 pilihan ganda dan 5 isian singkat.</p>
+  <div class="baris"><label>Nama: <input id="nama" maxlength="60"></label><label>Kelas: <input id="kelas" maxlength="10" style="width:90px"></label></div>
+  <p class="salah-t" id="uMulai"></p>
+  <div class="grid"><button class="menu" onclick="mulaiSoal('latihan')"><span>🌱</span>Mode Latihan<small>Langsung tahu benar atau salah, disertai pembahasan</small></button>
+  <button class="menu" onclick="mulaiSoal('ujian')"><span>🏁</span>Mode Ujian<small>Nilai dan pembahasan muncul setelah selesai</small></button></div></div>`;
+}
+function mulaiSoal(mode){
+  const nama=$('#nama').value.trim();
+  if(!nama){ $('#uMulai').textContent='Tulis namamu dahulu, ya.'; return; }
+  u={mode,nama,kelas:$('#kelas').value.trim(),i:0,j:Array(TOTAL).fill(null),kunci:Array(TOTAL).fill(false),selesai:false,koreksi:{}};
+  gambarSoal();
+}
+const terisi = x => x!==null && String(x).trim()!=='';
+const rapi = v => String(v).toLowerCase().replace(/[^a-z]/g,' ').replace(/\s+/g,' ').trim();
+const otomatis = i => terisi(u.j[i]) && (i<20 ? u.j[i]===PG[i][2] : ISIAN[i-20][1].test(rapi(u.j[i])));
+const betul = i => i in u.koreksi ? u.koreksi[i] : otomatis(i);
+function koreksi(i){ u.koreksi[i]=!betul(i); const y=window.scrollY; hasil(); window.scrollTo(0,y); }
+function gambarSoal(konfirmasi){
+  const i=u.i, pg=i<20, q=pg?PG[i]:ISIAN[i-20], lat=u.mode==='latihan', kunci=u.kunci[i];
+  const jumlah=u.j.filter(terisi).length;
+  let isi;
+  if(pg){
+    isi=`<div class="opsi">${q[1].map((o,n)=>{let c=u.j[i]===n?'pilih':''; if(kunci) c=n===q[2]?'ok':u.j[i]===n?'no':'';
+      return `<button class="${c}" ${kunci?'disabled':''} onclick="pilih(${n})">${'abcd'[n]}. ${aman(o)}</button>`}).join('')}</div>`;
+  } else {
+    isi=`<div class="baris"><input type="text" id="isian" style="width:100%;max-width:480px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawaban isian" value="${aman(u.j[i]??'')}" ${kunci?'readonly':''} oninput="u.j[${i}]=this.value;tandai()">
+    ${lat&&!kunci?'<button class="utama" onclick="periksaIsian()">Periksa</button>':''}</div>`;
+  }
+  app.innerHTML=`<div class="kartu"><div class="baris" style="justify-content:space-between"><b>${aman(u.nama)} • ${lat?'Latihan':'Ujian'}</b><span id="hit">Terjawab ${jumlah}/${TOTAL}</span></div>
+  <div class="progres"><div id="bar" style="width:${jumlah/TOTAL*100}%"></div></div>
+  <h3 style="margin-top:14px">${pg?'A. Pilihan Ganda':'B. Isian Singkat'} — Nomor ${pg?i+1:i-19}</h3><div>${q[0]}</div>${isi}
+  ${kunci?`<div class="info"><b class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅ Benar!':'❌ Belum tepat.'}</b> ${aman(q[pg?3:2])}</div>`:''}
+  <div class="baris" style="justify-content:space-between"><button ${i===0?'disabled':''} onclick="u.i--;gambarSoal()">◀ Sebelumnya</button>
+  ${i<TOTAL-1?'<button class="utama" onclick="u.i++;gambarSoal()">Berikutnya ▶</button>':''}</div></div>
+  <div class="kartu"><div class="nomor">${u.j.map((v,n)=>`<button id="no${n}" class="${n===i?'sekarang':terisi(v)?'isi-j':''}" onclick="u.i=${n};gambarSoal()">${n<20?n+1:'B'+(n-19)}</button>`).join('')}</div>
+  <div class="baris tengah">${konfirmasi?`<div class="info">Masih ada <b>${TOTAL-jumlah}</b> soal belum dijawab. Tetap selesai?<div class="baris tengah"><button onclick="gambarSoal()">Kembali mengerjakan</button><button class="utama" onclick="akhiri()">Ya, selesai</button></div></div>`
+  :'<button class="utama" onclick="cobaSelesai()">✔ Selesai & Lihat Nilai</button>'}</div></div>`;
+}
+function tandai(){
+  const n=u.j.filter(terisi).length; $('#hit').textContent=`Terjawab ${n}/${TOTAL}`; $('#bar').style.width=n/TOTAL*100+'%';
+}
+function pilih(n){
+  u.j[u.i]=n; if(u.mode==='latihan'){ u.kunci[u.i]=true; bunyi(betul(u.i)); } gambarSoal();
+}
+function periksaIsian(){
+  if(!terisi(u.j[u.i])) return; u.kunci[u.i]=true; bunyi(betul(u.i)); gambarSoal();
+}
+function cobaSelesai(){
+  if(u.j.every(terisi)) akhiri(); else { gambarSoal(true); window.scrollTo(0,document.body.scrollHeight); }
+}
+function akhiri(){ u.selesai=true; u.waktu=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); hasil(); window.scrollTo(0,0); }
+function hasil(){
+  const semua=[...Array(TOTAL).keys()], b=semua.filter(betul).length, nilai=Math.round(b/TOTAL*100);
+  const tampil=(i,v)=>!terisi(v)?'(kosong)':i<20?`${'abcd'[v]}. ${aman(PG[i][1][v])}`:aman(v);
+  app.innerHTML=`<div class="kartu tengah"><h2>Hasil ${u.mode==='latihan'?'Latihan':'Ujian'}</h2><p><b>${aman(u.nama)}</b>${u.kelas?' • Kelas '+aman(u.kelas):''} • ${u.waktu}</p>
+  <div class="skor">${nilai}</div><p>Benar ${b} dari ${TOTAL} soal</p><p>${nilai>=85?'🏆 Luar biasa!':nilai>=70?'👏 Bagus, terus tingkatkan!':'💪 Tetap semangat, pelajari lagi materinya.'}</p></div>
+  <div class="kartu"><h3>📊 Capaian per Materi</h3><div class="tabel-wadah"><table class="hasil"><tr><th>Materi</th><th>Benar</th><th class="tanpa-cetak">Belajar lagi</th></tr>
+  ${BAB.map(x=>`<tr><td>${x[0]}</td><td>${x[1].filter(betul).length} / ${x[1].length}</td><td class="tanpa-cetak"><button onclick="buka('${x[2]}')">Buka materi</button></td></tr>`).join('')}</table></div></div>
+  <div class="kartu"><h3>🔍 Pembahasan</h3><div class="tabel-wadah"><table class="hasil"><tr><th>No</th><th>Jawabanmu</th><th>Pembahasan</th></tr>
+  ${semua.map(i=>`<tr><td>${i<20?i+1:'B'+(i-19)}</td><td class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅':'❌'} ${tampil(i,u.j[i])}${i>=20&&terisi(u.j[i])?`<br><button class="tanpa-cetak" onclick="koreksi(${i})">Guru: jadikan ${betul(i)?'salah':'benar'}</button>`:''}${i in u.koreksi?' <small>(dikoreksi guru)</small>':''}</td><td>${aman(i<20?PG[i][3]:ISIAN[i-20][2])}</td></tr>`).join('')}</table></div>
+  <div class="baris tengah tanpa-cetak"><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button><button class="utama" onclick="u=null;soal()">Ulangi / siswa berikutnya</button></div></div>`;
+}
+
+const RENDER={beranda,pengumuman,santun,tanya,prosedur,diftong,cerita,game,soal};
+buka('beranda');
+</script>
+</body>
+</html>
